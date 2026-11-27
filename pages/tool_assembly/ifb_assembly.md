@@ -61,7 +61,7 @@ IFB/ELIXIR-FR hosts its own instance [DSW@IFB](https://dsw.france-bioinformatiqu
 
 ### Data collection
 
-IFB/ELIXIR-FR facilitates data and [metadata collection](https://rdmkit.elixir-europe.org/collecting) through [madbot](https://madbot.france-bioinformatique.fr/), a software that stores metadata along with links to the data in their storage place during the project. Storage capacities are provided by IFB/ELIXIR-FR’s National Network of Computing Resources [NNCR](https://nncr-clusters.france-bioinformatique.fr/). 
+IFB/ELIXIR-FR facilitates data and [metadata collection](https://rdmkit.elixir-europe.org/collecting) through [madbot](https://madbot.france-bioinformatique.fr/), a software that stores metadata along with links to the data in their storage place during the project. Storage capacities are provided by IFB/ELIXIR-FR’s National Network of Computing Resources [NNCR](https://www.ifb-elixir.fr/en/services/computing-infrastructure/ifb-clusters/). 
 
 To support data collection along with standard metadata, IFB/ELIXIR-FR is providing a [{% tool "fairdom-seek" %}](https://seek4science.org/) instance which is available at [GenOuest](https://research-sharing.cesgo.org) core facility. 
 
