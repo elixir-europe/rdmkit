@@ -13,10 +13,11 @@ ref_to_main_resources:
   - phis
   - faidare
   - software-heritage
+  - fair-checker
 
 national_resources:
   - name: Cat OPIDoR
-    description: Catalog of national services and tools that support research data management designed to assist researchers, data stewards, and institutions. 
+    description: Catalogue of national services and tools that support research data management, designed to assist researchers, data stewards, and institutions. 
     how_to_access:
     instance_of:
     related_pages:
@@ -52,7 +53,7 @@ national_resources:
       Your_tasks: [data_management_plan]
     url: https://dsw.france-bioinformatique.fr/
   - name: Recherche Data Gouv Repository
-    description: The Recherche Data Gouv multidisciplinary repository is a sovereign solution for sharing and opening up data produced by communities that do not have a recognized disciplinary repository. It is based on the Dataverse software.
+    description: The Recherche Data Gouv multidisciplinary repository is a national sovereign solution for sharing and opening up data produced by communities that do not have a recognised disciplinary repository. It is based on the Dataverse software.
     how_to_access:
     instance_of: dataverse
     related_pages:
@@ -60,17 +61,6 @@ national_resources:
       Your_role: [researcher, data_steward]
       Your_tasks: [data storage, data management]
     url: https://entrepot.recherche.data.gouv.fr/
-  - name: FAIR-Checker
-    description: FAIR-Checker is a tool aimed at assessing FAIR principles and empowering data providers to enhance the quality of their digital resources.
-    how_to_access:
-    instance_of: 
-    related_pages:
-      Tool_assembly: [ifb]
-      Your_role: [researcher, data_steward]
-      Your_tasks: []
-    registry:
-      biotools: FAIR-Checker
-    url: https://fair-checker.france-bioinformatique.fr/
   - name: Usegalaxy.fr
     description: French Galaxy open-source platform for FAIR data analysis.
     how_to_access:
@@ -121,7 +111,7 @@ national_resources:
 
 ## Introduction 
 
-This is an overview of research data management resources in France. These resources are accessible to research communities in France and their collaborators.
+This is an overview of research data management resources in France. These resources are accessible to researchers in France and to their collaborators.
 
 The French government has set up the ["Committee for Open Science"](https://www.ouvrirlascience.fr/home/), which brings together education and research stakeholders to support the implementation of the National Open Science Policy.
 The second [national plan for open science](https://www.ouvrirlascience.fr/get-started-with-open-science/) was released in 2021.
@@ -148,7 +138,7 @@ The second [national plan for open science](https://www.ouvrirlascience.fr/get-s
 
 - [RDA-France](https://www.rd-alliance.org/groups/rda-france) is a subsection of RDA dedicated to the activities, news and events of the RDA French Node.
 
-- [Recherche Data Gouv Repository](https://www.ouvrirlascience.fr/recherche-data-gouv-the-federated-national-research-data-platform/) The Recherche Data Gouv multidisciplinary repository is a sovereign solution for sharing and opening up data produced by communities that do not have a recognized disciplinary repository. It is based on the Dataverse software.
+- [Recherche Data Gouv Repository](https://www.ouvrirlascience.fr/recherche-data-gouv-the-federated-national-research-data-platform/) The Recherche Data Gouv multidisciplinary repository is a sovereign solution for sharing and opening up data produced by communities that do not have a recognised disciplinary repository. It is based on the Dataverse software.
 
 - [HAL](https://hal.science/) is an open archive where authors can deposit scholarly documents from all academic fields.
 
@@ -166,6 +156,7 @@ The second [national plan for open science](https://www.ouvrirlascience.fr/get-s
 - [Recherche Data Gouv](https://recherche.data.gouv.fr/en) 
 Recherche Data Gouv is the national ecosystem dedicated to managing, sharing and opening up French research data.
 By encouraging the reuse of data, Recherche Data Gouv stimulates innovation, avoids the dispersal of resources and promotes transdisciplinary approaches, which are essential to meeting complex challenges. Aligned with international standards, it enhances the visibility of French research and embodies an ambitious strategy for open science, benefiting researchers, citizens and economic players alike.
+is a national federated research data platform.
 
 - [IFB/ELIXIR-FR](https://recherche.data.gouv.fr/en/page/disciplinary-competence-centers) is a Disciplinary Competence Center for life sciences and contributes to the French [tool assembly](https://rdmkit.elixir-europe.org/ifb_assembly).
 
