@@ -1,7 +1,7 @@
 ---
 title: Biodiversity
 description: Data management solutions for biodiversity data.
-contributors: [Josephine Burgin, Joana Pauperio, Anne-Françoise Adam-Blondon, Patrick Ruch, Robert Waterhouse, Valeria Di Cola, Erwan Corre, Yvan Le Bras, Peter Woollard, Bachir Balech, Matteo Montagna, Angela Fuentes Pardo, Solenne Correard, Nick Juty]
+contributors: [Josephine Burgin, Joana Paupério, Anne-Françoise Adam-Blondon, Patrick Ruch, Robert Waterhouse, Valeria Di Cola, Erwan Corre, Yvan Le Bras, Peter Woollard, Bachir Balech, Matteo Montagna, Angela Fuentes Pardo, Solenne Correard, Nick Juty]
 editors: [Bert Droesbeke, Flora D'Anna, Federico Bianchini]
 page_id: biodiversity
 related_pages: 
