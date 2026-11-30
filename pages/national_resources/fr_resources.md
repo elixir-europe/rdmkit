@@ -61,17 +61,6 @@ national_resources:
       Your_role: [researcher, data_steward]
       Your_tasks: [data storage, data management]
     url: https://entrepot.recherche.data.gouv.fr/
-  - name: FAIR-Checker
-    description: FAIR-Checker is a tool aimed at assessing FAIR principles and empowering data providers to enhance the quality of their digital resources.
-    how_to_access:
-    instance_of: 
-    related_pages:
-      Tool_assembly: [ifb]
-      Your_role: [researcher, data_steward]
-      Your_tasks: []
-    registry:
-      biotools: FAIR-Checker
-    url: https://fair-checker.france-bioinformatique.fr/
   - name: Usegalaxy.fr
     description: French Galaxy open-source platform for FAIR data analysis.
     how_to_access:
