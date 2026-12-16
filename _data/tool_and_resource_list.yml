@@ -3628,6 +3628,12 @@
     biotools: pubchem
     tess: PubChem
   url: https://pubchem.ncbi.nlm.nih.gov/
+- description: FAIRsharing collection of expert-reviewed metadata standards for multi-omics research, curated by the Research Data Alliance Multi-Omics Metadata Standards Integration (MOMSI) Working Group.
+  id: momsi-collection
+  name: Multi-Omics Metadata Standards Integration (MOMSI) collection
+  registry:
+    fairsharing: 2fa4fb
+  url: https://fairsharing.org/FAIRsharing.2fa4fb
 - description: Community organisation coordinating the development of reporting standards, ontologies and open formats for metabolomics.
   id: metabolomics-standards-initiative
   name: Metabolomics Standards Initiative (MSI)

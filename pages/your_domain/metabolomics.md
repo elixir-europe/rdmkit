@@ -14,11 +14,6 @@ training:
   - name: Lipidomics search query in TeSS
     registry: TeSS
     url: https://tess.elixir-europe.org/search?q=lipidomics
-fairsharing:
-- name: Metabolomics subject results
-  url: https://fairsharing.org/search?subjects=Metabolomics
-- name: Lipidomics subject results
-  url: https://fairsharing.org/search?subjects=Lipidomics
 ---
 
 ## Introduction
@@ -97,6 +92,7 @@ At a minimum, record:
 
 - Report the experiment against a community checklist. The {% tool "cimr" %} checklist from the Metabolomics Standards Initiative sets out the minimum you should describe. For studies in a regulatory toxicology context, the Organisation for Economic Co-operation and Development (OECD) omics reporting framework applies instead.
 - Read the {% tool "lipidomics-minimal-reporting-checklist" %} even if your study is mainly concerned with metabolites, rather than lipids {% cite mcdonald2022Introducing %}. Most of its items describe pre-analytics, sample handling, the analytical method, the mass spectrometry setup, method validation and quality control, and only become lipid-specific for extraction, ionisation and lipid quantification. On those shared acquisition details it is considerably more granular than the general metabolomics checklists, so it is a useful companion to them.
+- Look up further metabolomics and lipidomics standards in the {% tool "momsi-collection" %}, an expert-reviewed collection of omics metadata standards in {% tool "fairsharing" %}.
 - Structure your study metadata with {% tool "isa-tools" %}. The Investigation-Study-Assay model separates the experimental design from the individual assays, and it is what {% tool "metabolights" %} expects on submission, so using it early saves work later.
 - Annotate with controlled vocabularies rather than free text. The {% tool "msio" %} covers metabolomics study design, and the {% tool "psi-ms" %} covers instruments and acquisition. Use {% tool "chebi" %} for chemical entities.
 - Convert raw data to an open format as soon as it comes off the instrument. {% tool "mzml" %} is the open standard for raw mass spectra, and {% tool "msconvert" %} converts the major vendor formats to it. For NMR, use {% tool "nmrml" %}. For imaging, use {% tool "imzml" %}.

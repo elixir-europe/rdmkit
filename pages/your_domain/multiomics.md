@@ -11,9 +11,6 @@ training:
   - name: Multi-omics search query in TeSS
     registry: TeSS
     url: https://tess.elixir-europe.org/search?q=multi-omics
-fairsharing:
-- name: Multi-Omics Metadata Standards Integration Working Group Iterative Collection
-  url: https://fairsharing.org/FAIRsharing.2fa4fb
 ---
 
 ## Introduction
@@ -120,7 +117,7 @@ The critical point for integration is that **the segmentation is part of the res
 
 There is no single multi-omics metadata standard, and there is unlikely to be one. Each community has built the standards it needs: minimum-information checklists, controlled vocabularies and exchange formats, all tuned to its own technology.
 
-The scale of this fragmentation is worth seeing plainly. The Research Data Alliance's Multi-Omics Metadata Standards Integration (MOMSI) working group maintains a [catalogue of the standards in use across omics](https://rda-momsi.github.io/Dashboard/). It lists several dozen standards for each individual technology — genomics, proteomics and metabolomics each have their own crowded shelf — and a comparable number that it classifies as *universal*, meaning they are not tied to a single technology. The working group also curates these standards as [MOMSI collections](https://fairsharing.org/search/?fairsharingRegistry=collection&page=1&q=momsi) in {% tool "fairsharing" %}, where each standard is linked to the repositories and policies that use it.
+The scale of this fragmentation is worth seeing plainly. The Research Data Alliance's Multi-Omics Metadata Standards Integration (MOMSI) working group maintains a [catalogue of the standards in use across omics](https://rda-momsi.github.io/Dashboard/). It lists several dozen standards for each individual technology — genomics, proteomics and metabolomics each have their own crowded shelf — and a comparable number that it classifies as *universal*, meaning they are not tied to a single technology. The working group also curates these standards as the {% tool "momsi-collection" %} in {% tool "fairsharing" %}, where each standard is linked to the repositories and policies that use it.
 
 That final group is particularly important. **Interoperability across omics does not happen at the level of the technology-specific standards. It happens at the universal layer**: the identifiers, the ontologies, the packaging formats and the study-level descriptions that all modalities can share. This is where your effort pays off most.
 
