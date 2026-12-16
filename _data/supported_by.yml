@@ -186,20 +186,20 @@
 - name: University of Tartu
   image_url: /images/institutions/university_of_tartu.svg
   pid: https://ror.org/03z77qz90
-  expose: true
+  expose: yes
   type: institution
   url: https://ut.ee/
 - name: EMBL Heidelberg
   type: institution
   image_url: /images/institutions/EMBL_logo.svg
   pid: https://ror.org/03mstc592
-  expose: yes
+  expose: no
   url: https://www.embl.org/
 - name: Forschungszentrum Jülich GmbH / ELIXIR-DE
   type: institution
   image_url: 
   pid: https://ror.org/02nv7yv05
-  expose: yes
+  expose: no
   url: https://www.fz-juelich.de 
 - name: IFB
   type: institution
