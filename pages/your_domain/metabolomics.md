@@ -2,7 +2,7 @@
 title: Metabolomics
 description: data management solutions for metabolomics and lipidomics data.
 contributors: [Nils Hoffmann, Franck Giacomoni, Franziska Nicolaus, Helena Schnitzer]
-editors: []
+editors: [Diana Pilvar, Bert Droesbeke, Ulrike Wittig]
 page_id: metabolomics
 related_pages:
   Your_tasks: [dmp, metadata, data_quality, storage, data_analysis, data_provenance, data_publication, data_interlinking, identifiers, existing_data]
