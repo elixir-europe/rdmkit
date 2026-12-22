@@ -3673,7 +3673,7 @@
   url: https://sbgn.github.io
 - description: Simulation Experiment Description Markup Language, a standard format for encoding simulation experiments on computational models.
   id: sed-ml
-  name: SED-ML
+  name: Simulation Experiment Description Markup Language (SED-ML) 
   registry:
     fairsharing: 6f7m6j
   url: https://sed-ml.org
@@ -3689,19 +3689,19 @@
   url: https://co.mbine.org/author/combine-archive/
 - description: Minimum Information Requested In the Annotation of Models, guidelines for the curation and annotation of quantitative models in biology.
   id: miriam
-  name: MIRIAM
+  name: Minimal Information Required In the Annotation of Models (MIRIAM)
   registry:
     fairsharing: ap169a
   url: https://co.mbine.org/author/miriam/
 - description: Minimum Information About a Simulation Experiment, guidelines for describing simulation experiments so they can be reproduced.
   id: miase
-  name: MIASE
+  name: Minimum Information About a Simulation Experiment (MIASE)
   registry:
     fairsharing: zj6y9h
   url: https://identifiers.org/combine.specifications:miase
 - description: Ontology for describing mathematical models, their types and how they are used.
   id: mathematical-modelling-ontology
-  name: Mathematical Modelling Ontology
+  name: Mathematical Modelling Ontology (MAMO)
   registry:
     fairsharing: kbz5jh
   url: https://sourceforge.net/p/mamo-ontology/wiki/Home/
@@ -3736,7 +3736,7 @@
   url: https://opencor.ws
 - description: Software library implementing EFECT for checking the reproducibility of stochastic simulations.
   id: libssr
-  name: libSSR
+  name: Library for Stochastic Simulation Reproducibility (libSSR)
   url: https://github.com/tjsego/libSSR
 - description: Collection of logically consistent Boolean network models, with a validation pipeline.
   id: biodivine-boolean-models
