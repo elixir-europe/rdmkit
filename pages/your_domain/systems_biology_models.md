@@ -86,7 +86,7 @@ Standardised, open model formats enable interoperability between software tools 
 
 ### Solutions
 
-- Encode models using established open standards that suit the model type. COMBINE maintains a list of supported formats in {% tool "fairsharing" %} ([COMBINE collection](https://doi.org/10.25504/FAIRsharing.ad3f2b)). For example:
+- Encode models using established open standards that suit the model type. COMBINE maintains a list of supported formats in the {% tool "fairsharing-combine-collection" %} of {% tool "fairsharing" %}. For example:
   - Biochemical reaction networks (e.g. kinetic/ODE models): {% tool "systems-biology-markup-language" %}
   - Multiscale physiological models: {% tool "cellml" %}
   - Constraint-based (including genome-scale metabolic) models: SBML with the [Flux Balance Constraints (fbc) package](https://sbml.org/documents/specifications/level-3/version-1/fbc/)
@@ -119,7 +119,7 @@ Annotation links the components of a model (species, reactions, genes, parameter
 
 - Store annotations in the model file and model metadata.
 - Follow the {% tool "miriam" %} guidelines, and annotate each component with identifiers from standard resources, preferably in resolvable form, for example {% tool "identifiers-org" %} URLs (see the [identifiers](identifiers) page).
-- Choose namespaces and ontologies from the FAIRsharing collection of [Systems Biology Identifier Systems and Ontologies](https://fairsharing.org/8014/).
+- Choose namespaces and ontologies from the {% tool "fairsharing-systems-biology-identifiers-ontologies" %} in FAIRsharing.
 - Annotate units as well as components where the format allows it. For SBML models, {% tool "sbmlutils" %} can add MIRIAM annotations and SBO terms and check that units are consistent.
 - For PBK models, use the {% tool "fair-pbk-inspector" %} to annotate components and units and to validate the model against the FAIR PBK standard.
 - Deposit the model in a repository that checks annotations, such as {% tool "biomodels" %} (see [Deposit, license, and publish](#deposit-license-and-publish)).
@@ -194,7 +194,7 @@ Depositing a model in a trusted repository gives it a persistent identifier, pre
 
 - Deposit the model, code, and associated files in a repository that assigns persistent identifiers such as DOIs, and link the identifier to a specific versioned release.
 - Domain repositories such as {% tool "biomodels" %} add expert curation and checks. Use one when your model type is supported.
-- The FAIRsharing collection of [Systems Biology Model Repositories](https://fairsharing.org/6576) lists model repositories.
+- The {% tool "fairsharing-systems-biology-model-repositories" %} in FAIRsharing lists model repositories.
 - General-purpose repositories that assign persistent identifiers, such as {% tool "fairdomhub" %}, {% tool "zenodo" %}, and {% tool "figshare" %}, can also be used.
 - Reference persistent identifiers in publications and documentation.
 - Choose a clear licence that is as open as possible (e.g. CC0 or CC BY), for example with the {% tool "creative-commons-license-chooser" %}, and state it in the repository and in the model documentation.
@@ -234,7 +234,7 @@ Reproducible simulation results depend not only on the model structure but also 
 
 ### Description
 
-Reproducibility is the capacity to independently reproduce simulation results, either by writing the code from scratch or by using different software, with the outputs matching within an acceptable numerical tolerance {% cite tiwari2021Reproducibility %}. It underpins the credibility of a model and is interrelated with the other FAIR and CURE principles. Checking it, and reporting how it was checked, shows users and reviewers that the shared files really do give the published results.
+Reproducibility is the capacity to independently reproduce simulation results, either by writing the code from scratch or by using different software, with the outputs matching within an acceptable numerical tolerance {% cite tiwari2021Reproducibility %}. It underpins the credibility of a model and is interrelated with the other FAIR and CURE principles. Verifying reproducibility can reveal missing parameter values or undocumented settings, and confirms before publication that the shared model, simulation experiments, and code give the published results. Reporting how it was verified, for example which simulation engines, scorecards, or numerical tolerances were used, lets users and reviewers judge how far they can rely on the results.
 
 ### Considerations
 

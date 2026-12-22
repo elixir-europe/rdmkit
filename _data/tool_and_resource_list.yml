@@ -3673,7 +3673,7 @@
   url: https://sbgn.github.io
 - description: Simulation Experiment Description Markup Language, a standard format for encoding simulation experiments on computational models.
   id: sed-ml
-  name: Simulation Experiment Description Markup Language (SED-ML) 
+  name: Simulation Experiment Description Markup Language (SED-ML)
   registry:
     fairsharing: 6f7m6j
   url: https://sed-ml.org
@@ -3681,13 +3681,13 @@
   id: petab
   name: PEtab
   url: https://petab.readthedocs.io/en/latest/
-- description: Single file format to package and exchange all files of a modelling project, such as models, simulation experiments and metadata.
+- description: Single file for exchanging all the information needed for a systems biology modelling and simulation experiment. Based on the Open Modeling EXchange format (OMEX), it is a ZIP container with a manifest listing its contents, an optional metadata file, and the files describing the model and its simulation experiments.
   id: combine-archive
-  name: COMBINE archive
+  name: COMBINE archive (OMEX)
   registry:
     fairsharing: 27tnee
   url: https://co.mbine.org/author/combine-archive/
-- description: Minimum Information Requested In the Annotation of Models, guidelines for the curation and annotation of quantitative models in biology.
+- description: Guidelines for encoding, annotating and curating computational models in biology so that they can be exchanged and reused, for use with any structured model format.
   id: miriam
   name: Minimal Information Required In the Annotation of Models (MIRIAM)
   registry:
@@ -3756,3 +3756,17 @@
   registry:
     biotools: memote
   url: https://memote.readthedocs.io
+- description: FAIRsharing collection of the computational modelling standards recommended by the COmputational Modeling in BIology NEtwork (COMBINE).
+  id: fairsharing-combine-collection
+  name: Computational Modeling (COMBINE) collection
+  registry:
+    fairsharing: ad3f2b
+  url: https://doi.org/10.25504/FAIRsharing.ad3f2b
+- description: FAIRsharing collection of identifier systems and ontologies used to annotate systems biology models.
+  id: fairsharing-systems-biology-identifiers-ontologies
+  name: Systems Biology Identifier Systems and Ontologies collection
+  url: https://fairsharing.org/8014
+- description: FAIRsharing collection of repositories for systems biology models.
+  id: fairsharing-systems-biology-model-repositories
+  name: Systems Biology Model Repositories collection
+  url: https://fairsharing.org/6576
