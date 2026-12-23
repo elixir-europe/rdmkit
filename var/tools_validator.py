@@ -115,14 +115,28 @@ def fairsharing_graphql(query, variables, key):
 
 
 def fairsharing_match(query, records):
-    """Pick the FAIRsharing ID of the first search result whose name contains the tool name."""
+    """Pick the FAIRsharing ID of the first search result that matches the tool name.
+
+    A record matches when its name contains the tool name, with or without the
+    "(ACRONYM)" part. Unless the names are identical, the acronym also has to be
+    the abbreviation of the record, so that "Darwin Core (DwC)" is not matched
+    to "Darwin Core Germplasm" (DwC-germplasm).
+    """
     acronym = parse_acronym(query)
+    names = [query.lower()]
+    if acronym:
+        names.append(acronym['fullname'].lower())
     for record in records:
         if not record['doi']:
             continue
         name = record['name'].lower()
-        if query.lower() in name or (acronym and acronym['fullname'].lower() in name):
-            return record['doi'].split(".")[-1]
+        abbreviation = (record['abbreviation'] or '').strip().lower()
+        if name not in names:
+            if not any(n in name for n in names):
+                continue
+            if acronym and abbreviation and abbreviation != acronym['acronym'].lower():
+                continue
+        return record['doi'].split(".")[-1]
 
 
 def fairsharing_lookup(names, key):
@@ -136,7 +150,7 @@ def fairsharing_lookup(names, key):
         batch = names[start:start + FAIRSHARING_BATCH_SIZE]
         declarations = ", ".join(f"$q{i}: String" for i in range(len(batch)))
         searches = "\n".join(
-            f'  r{i}: advancedSearchFast(q: $q{i}, where: {{operator: "_and", fields: []}}) {{ name doi }}'
+            f'  r{i}: advancedSearchFast(q: $q{i}, where: {{operator: "_and", fields: []}}) {{ name abbreviation doi }}'
             for i in range(len(batch)))
         query = f"query ({declarations}) {{\n{searches}\n}}"
         variables = {f"q{i}": name for i, name in enumerate(batch)}
