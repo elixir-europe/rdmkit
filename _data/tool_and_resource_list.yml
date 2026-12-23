@@ -130,6 +130,7 @@
   name: 3D-Beacons
   registry:
     biotools: 3d-beacons
+    tess: 3D-Beacons
   url: https://3d-beacons.org
 - description: Rigorous record-keeping and quality control are required to ensure the quality, reproducibility and value of imaging data. The 4DN Initiative and BINA have published light Microscopy Metadata Specifications that extend the OME Data Model, scale with experimental intent and complexity, and make it possible for scientists to create comprehensive records of imaging experiments. The Microscopy Metadata Specifications have been adopted by QUAREP-LiMi and are being revised in QUAREP-LiMi in collaboration with instrument manufacturers
   id: 4dn-bina-ome-quarep
@@ -637,6 +638,7 @@
   name: DataCite
   registry:
     fairsharing: yknezb
+    tess: DataCite
   url: https://search.datacite.org/
 - description: Open source research data respository software.
   id: dataverse
@@ -753,6 +755,7 @@
   name: ELIXIR Core Data Resources
   registry:
     fairsharing: 7cbcb7
+    tess: ELIXIR Core Data Resources
   url: https://elixir-europe.org/platforms/data/core-data-resources
 - description: List of discipline-specific deposition databases recommended by ELIXIR.
   id: elixir-deposition-databases-for-biomolecular-data
@@ -1191,6 +1194,7 @@
   name: iRODS
   registry:
     biotools: irods
+    tess: iRODS
   url: https://irods.org/
 - description: Open source framework and tools helping to manage a diverse set of life science, environmental and biomedical experiments using the Investigation Study Assay (ISA) standard
   id: isa-tools
@@ -1245,6 +1249,8 @@
 - description: Web portal for finding ontologies
   id: linked-open-vocabularies
   name: Linked Open Vocabularies (LOV)
+  registry:
+    fairsharing: 3fcc35
   url: https://lov.linkeddata.es/dataset
 - description: A database of prokaryote specific biodiversity information
   id: list-of-prokaryotic-names-with-standing-in-nomenclature
@@ -1284,6 +1290,8 @@
 - description: ELIXIR framework for submitting a multi-omics study to several target repositories from one ISA-JSON metadata record, through repository-specific adapters.
   id: mars
   name: Multi-omics Adapter for Repository Submissions (MARS)
+  registry:
+    biotools: mars
   url: https://elixir-europe.github.io/MARS/
 - description: Powerful search engine which uses mass spectrometry data to identify proteins from DNA, RNA and protein sequence databases as well as spectral libraries.
   id: mascot
@@ -1758,6 +1766,8 @@
 - description: Supports the systematic planning, organisation and implementation of research data management throughout the course of a project
   id: research-data-management-organiser
   name: Research Data Management Organiser
+  registry:
+    tess: Research Data Management Organiser
   url: https://rdmorganiser.github.io/en
 - description: Research Data Management Platform (RDMP) at Health Informatics Centre, University of Dundee for automated loading, storage, linkage and provision of data sets
   id: rdmp
@@ -1834,6 +1844,8 @@
 - description: ScienceMesh - frictionless scientific collaboration and access to research services
   id: sciencemesh
   name: ScienceMesh
+  registry:
+    tess: ScienceMesh
   url: https://sciencemesh.io/
 - description: List of repositories recommended by Scientific Data, contains both discipline-specific and general repositories.
   id: scientific-data-s-recommended-repositories
@@ -2363,6 +2375,7 @@
   registry:
     biotools: emdb
     fairsharing: 651n9j
+    tess: Electron Microscopy Data Bank (EMDB)
   url: https://www.ebi.ac.uk/emdb/
 - description: Integrated Resource for Reproducibility in Macromolecular Crystallography. Repository of diffraction experiments used to determine protein structures in the PDB, contributed by the CSGID, SSGCID, JCSG, MCSG, SGC, and other large-scale projects, as well as individual research laboratories.
   id: irrmc
@@ -2427,6 +2440,7 @@
   name: TrackFind
   registry:
     biotools: trackfind
+    tess: TrackFind
   url: https://trackfind.elixir.no/
 - description: Pydantic is the most widely used data validation library for Python.
   id: pydantic
@@ -3066,6 +3080,8 @@
 - description: A set of person-centred measures that evaluates and monitors physical, mental, and social health in adults and children.
   id: promis
   name: Patient-Reported Outcomes Measurement Information System (PROMIS)
+  registry:
+    biotools: promis
   url: https://www.promishealth.org/57461-2/
 - description: Various digital health tools approved by the FDA for medical use (e.g., wearables, software, diagnostics).
   id: fda-approved-tools
@@ -3196,6 +3212,7 @@
   name: PySCeS
   registry:
     biotools: pysces
+    tess: PySCeS
   url: https://pysces.github.io/
 - description: MIxS - MIUViG (Minimum Information about an Uncultivated Virus Genome) is a checklist that is a part of the larger MIxS standard.
   id: miuvig
@@ -3575,27 +3592,34 @@
   name: MetaboLights
   registry:
     biotools: metabolights
+    fairsharing: kkdpxe
     tess: MetaboLights
   url: https://www.ebi.ac.uk/metabolights/
 - description: Public repository and analysis platform for metabolomics studies, providing study accessions, DOIs and the mwTab submission format.
   id: metabolomics-workbench
   name: Metabolomics Workbench
+  registry:
+    fairsharing: xfrgsf
   url: https://www.metabolomicsworkbench.org/
 - description: Repository for metabolomics data hosted by DDBJ, accepting raw data and metadata from mass spectrometry and NMR studies.
   id: metabobank
   name: MetaboBank
+  registry:
+    fairsharing: 909bc6
   url: https://www.ddbj.nig.ac.jp/metabobank/index-e.html
 - description: Web platform for community sharing of raw and annotated mass spectrometry data, and for molecular networking analysis of untargeted metabolomics data.
   id: gnps
   name: Global Natural Products Social Molecular Networking (GNPS)
   registry:
     biotools: gnps
+    fairsharing: 8b203d
   url: https://gnps.ucsd.edu/
 - description: Open repository and reference library of mass spectra of small molecules, maintained by an international consortium.
   id: massbank
   name: MassBank Europe
   registry:
     biotools: massbank
+    fairsharing: dk451a
   url: https://massbank.eu/MassBank/
 - description: Open repository of mass spectra for small molecules, aggregating experimental and in-silico spectral libraries.
   id: mona
@@ -3606,12 +3630,15 @@
   name: Human Metabolome Database (HMDB)
   registry:
     biotools: hmdb
+    fairsharing: sye5js
     tess: Human Metabolome Database
   url: https://hmdb.ca/
 - description: Database and classification system for lipids, providing lipid structures, identifiers and the community shorthand nomenclature.
   id: lipidmaps
   name: LIPID MAPS
   registry:
+    biotools: lipid_maps
+    fairsharing: cpneh8
     tess: LIPID MAPS
   url: https://www.lipidmaps.org/
 - description: Knowledge resource for lipids and their biology, linking lipid structures to proteins, reactions and pathways.
@@ -3619,6 +3646,7 @@
   name: SwissLipids
   registry:
     biotools: swisslipids
+    fairsharing: pxr7x2
     tess: SwissLipids
   url: https://www.expasy.org/resources/swisslipids
 - description: Open chemistry database of chemical structures, identifiers and bioactivity data maintained by the NIH.
@@ -3626,6 +3654,7 @@
   name: PubChem
   registry:
     biotools: pubchem
+    fairsharing: qt3w7z
     tess: PubChem
   url: https://pubchem.ncbi.nlm.nih.gov/
 - description: FAIRsharing collection of expert-reviewed metadata standards for multi-omics research, curated by the Research Data Alliance Multi-Omics Metadata Standards Integration (MOMSI) Working Group.
@@ -3637,6 +3666,8 @@
 - description: Community organisation coordinating the development of reporting standards, ontologies and open formats for metabolomics.
   id: metabolomics-standards-initiative
   name: Metabolomics Standards Initiative (MSI)
+  registry:
+    biotools: msi
   url: https://github.com/MSI-Metabolomics-Standards-Initiative
 - description: Core Information for Metabolomics Reporting, the minimum information checklist for describing a metabolomics experiment.
   id: cimr
@@ -3645,6 +3676,8 @@
 - description: Ontology developed by the Metabolomics Standards Initiative to describe metabolomics studies, samples and analytical methods.
   id: msio
   name: Metabolomics Standards Initiative Ontology (MSIO)
+  registry:
+    fairsharing: 4c7f91
   url: https://github.com/MSI-Metabolomics-Standards-Initiative/MSIO
 - description: Tab-delimited standard format for reporting metabolomics and lipidomics identification and quantification results, developed by HUPO-PSI.
   id: mztab-m
@@ -3669,6 +3702,8 @@
 - description: Multi-part identifier that unambiguously references an individual mass spectrum held in a public repository.
   id: usi
   name: Universal Spectrum Identifier (USI)
+  registry:
+    fairsharing: b549b8
   url: https://www.psidev.info/usi
 - description: Hash-based identifier for a mass spectrum, allowing spectra to be referenced and compared unambiguously.
   id: splash
@@ -3694,6 +3729,8 @@
 - description: Open source software for untargeted metabolomics and lipidomics data processing, deconvolution and compound annotation.
   id: ms-dial
   name: MS-DIAL
+  registry:
+    biotools: ms_dial
   url: https://systemsomicslab.github.io/compms/msdial/main.html
 - description: Web-based platform for statistical analysis, functional interpretation and pathway analysis of metabolomics data.
   id: metaboanalyst
@@ -3726,6 +3763,7 @@
   name: METASPACE
   registry:
     biotools: metaspace
+    fairsharing: bae0ec
   url: https://metaspace2020.org/
 - description: Community initiative providing good practice guidelines, quality control recommendations and a minimal reporting checklist for lipidomics.
   id: lipidomics-standards-initiative
@@ -3740,6 +3778,8 @@
 - description: Minimal reporting checklist from the Lipidomics Standards Initiative, covering pre-analytics, sample handling, the analytical method, mass spectrometry setup, method validation and quality control, as well as lipid extraction, ionisation, identification and quantification.
   id: lipidomics-minimal-reporting-checklist
   name: Lipidomics Minimal Reporting Checklist
+  registry:
+    fairsharing: ffb40f
   url: https://lipidomicstandards.org/reporting_checklist/
 - description: Central access point for metabolomics data maintained by EMBL-EBI, aggregating studies, assays, compounds and spectra from MetaboLights, Metabolomics Workbench and GNPS/MassIVE behind a unified search interface and open APIs.
   id: metabolomicshub
@@ -3748,22 +3788,35 @@
 - description: Recommended Metadata for Biological Images, a checklist describing the minimum metadata that should accompany deposited biological imaging data.
   id: rembi
   name: REMBI
+  registry:
+    tess: REMBI
   url: https://www.ebi.ac.uk/bioimage-archive/rembi-help-overview/
 - description: Bioconductor data structure that holds multiple assays measured on a shared set of samples, preserving the mapping between them.
   id: multiassayexperiment
   name: MultiAssayExperiment
+  registry:
+    biotools: multiassayexperiment
+    tess: MultiAssayExperiment
   url: https://bioconductor.org/packages/release/bioc/html/MultiAssayExperiment.html
 - description: Python framework and data container for multimodal omics data, extending the annotated data model to several modalities over shared observations.
   id: muon
   name: muon
+  registry:
+    biotools: muon
+    tess: muon
   url: https://muon.readthedocs.io/
 - description: Multi-Omics Factor Analysis, an unsupervised method that infers latent factors explaining variation shared across several omics modalities.
   id: mofa
   name: MOFA
+  registry:
+    biotools: mofa
   url: https://biofam.github.io/MOFA2/
 - description: R package providing multivariate methods for the supervised and unsupervised integration of several omics datasets.
   id: mixomics
   name: mixOmics
+  registry:
+    biotools: mixomics
+    tess: mixOmics
   url: https://mixomics.org/
 - description: Centralised access to EMBL-EBI’s spatial transcriptomics resources. Discover where data lives, how to access it, and how to submit new studies.
   id: spatial-transcriptomics-portal
@@ -3802,6 +3855,8 @@
 - description: The GBIF Metabarcoding Data Toolkit (MDT) is a web application that formats tabular metabarcoding data and publishes it to GBIF and OBIS.
   id: gbif-metabarcoding-data-toolkit
   name: GBIF Metabarcoding Data Toolkit (MDT)
+  registry:
+    biotools: mdt
   url: https://mdt.gbif.org/
 - description: Darwin Core Archive (DwC-A) is a biodiversity informatics data standard that uses Darwin Core terms to package datasets for publishing and exchange.
   id: darwin-core-archive
@@ -3820,6 +3875,8 @@
   name: MGnify
   registry:
     biotools: mgnify
+    fairsharing: dxj07r
+    tess: MGnify
   url: https://www.ebi.ac.uk/metagenomics/
 - description: PlutoF provides online services to manage biological data, fully integrated and ready for analyses or publishing.
   id: plutof
@@ -3834,6 +3891,7 @@
   registry:
     biotools: silva
     fairsharing: 5vtYGG
+    tess: SILVA
   url: https://www.arb-silva.de/
 - description: The Protist Ribosomal Reference database (PR2) is a set of interconnected 18S rRNA databases that are particularly useful for metabarcoding applications.
   id: pr2
