@@ -14,6 +14,9 @@ training:
   - name: Lipidomics search query in TeSS
     registry: TeSS
     url: https://tess.elixir-europe.org/search?q=lipidomics
+fairsharing:
+- name: Metabolomics collection
+  url: https://fairsharing.org/9554
 ---
 
 ## Introduction
