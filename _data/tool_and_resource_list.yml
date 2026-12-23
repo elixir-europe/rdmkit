@@ -45,7 +45,7 @@
   id: huggingface
   name: HuggingFace
   registry:
-    fairsharing: NA
+    fairsharing: 4ccbbf
     tess: HuggingFace
   url: https://huggingface.co/
 - description: CatBoost is a high-performance open source library for gradient boosting on decision trees.
@@ -597,7 +597,7 @@
   id: data-catalog
   name: Data Catalog
   registry:
-    fairsharing: NA
+    fairsharing: de533c
     tess: Data Catalog
   url: https://datacatalog.elixir-luxembourg.org/
 - description: DCAT is an RDF vocabulary designed to facilitate interoperability between data catalogs published on the Web.
@@ -3769,9 +3769,9 @@
   id: spatial-transcriptomics-portal
   name: EMBL-EBI Spatial Transcriptomics Portal
   url: https://www.ebi.ac.uk/spatial-transcriptomics/
-- name: FAIR-Checker
+- description: FAIR-Checker is a tool aimed at assessing FAIR principles and empowering data provider to enhance the quality of their digital resources.
   id: fair-checker
-  description: FAIR-Checker is a tool aimed at assessing FAIR principles and empowering data provider to enhance the quality of their digital resources.
+  name: FAIR-Checker
   registry:
     biotools: FAIR-Checker
   url: https://fair-checker.france-bioinformatique.fr/
