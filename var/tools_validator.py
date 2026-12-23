@@ -2,8 +2,8 @@ import sys
 import argparse
 import os
 import re
+import time
 from ruamel.yaml import YAML
-import re
 import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
@@ -26,16 +26,10 @@ def process_args():
 
     parser = argparse.ArgumentParser(prog='Tools Validator',
                                      description='This script will convert the tool and resources table to a yaml file while injecting bio.tools and FAIRsharing IDs where needed.',)
-    parser.add_argument('--username',
-                        help='Specify the FAIRsharing username')
-
-    parser.add_argument('--password',
-                        help='Specify the FAIRsharing password')
-
     parser.add_argument('--reg',
                         default=False,
                         action="store_true",
-                        help='Enable TeSS, bio.tools and FAIRsharing lookup')
+                        help='Enable TeSS, bio.tools and FAIRsharing lookup. The FAIRsharing lookup needs a GraphQL API key in the FAIRSHARING_GRAPHQL_KEY environment variable')
 
     args = parser.parse_args()
 
@@ -93,48 +87,69 @@ def biotools_available(query):
                         return tool['biotoolsID']
 
 
-def get_fairsharing_token(username, password):
-    url = "https://api.fairsharing.org/users/sign_in"
-    payload = "{\"user\": {\"login\":\"" + username + \
-        "\",\"password\":\"" + password + "\"} }"
-    headers = {
-        'Accept': 'application/json',
-        'Content-Type': 'application/json'
-    }
-
-    try:
-        response = requests.request("POST", url, headers=headers, data=payload)
-        if response.json()["success"] != True:
-            sys.exit()
-        else:
-            return response.json()["jwt"]
-    except:
-        print("Could not login into FAIRsharing")
-
-
-def fairsharing_available(query, token):
-    url = "https://api.fairsharing.org/search/fairsharing_records"
-    acronym = parse_acronym(query)
+def fairsharing_graphql(query, variables, key):
+    """POST a query to the FAIRsharing GraphQL API, waiting and retrying when rate limited."""
     headers = {
         'Accept': 'application/json',
         'Content-Type': 'application/json',
-        'Authorization': f'Bearer {token}',
+        'X-GraphQL-Key': key,
     }
-    payload = {'q': query}
-    try:
-        response = requests.request(
-            "POST", url, headers=headers, params=payload)
-        output = response.json()['data']
-        if len(output) >= 1:
-            for fairsharing_obj in output:
-                if query.lower() in fairsharing_obj['attributes']['name'].lower() and fairsharing_obj['attributes']['doi']:
-                    return fairsharing_obj['attributes']['url'].split(".")[-1]
-                elif acronym and acronym['fullname'].lower() in fairsharing_obj['attributes']['name'].lower() and fairsharing_obj['attributes']['doi']:
-                    return fairsharing_obj['attributes']['url'].split(".")[-1]
-                    
-    except:
-        print(response)
-        sys.exit("Could not connect to FAIRsharing")
+    for attempt in range(1, FAIRSHARING_MAX_ATTEMPTS + 1):
+        response = requests.post(FAIRSHARING_GRAPHQL_URL, headers=headers, json={
+                                 'query': query, 'variables': variables}, timeout=60)
+        if response.status_code not in (429, 502, 503, 504):
+            break
+        if attempt == FAIRSHARING_MAX_ATTEMPTS:
+            raise RuntimeError(f"still getting {response.status_code} after {attempt} attempts")
+        retry_after = response.headers.get('Retry-After', '')
+        wait = int(retry_after) if retry_after.isdigit() else 15 * 2 ** attempt
+        print(f"FAIRsharing answered {response.status_code}, retrying in {wait}s")
+        time.sleep(wait)
+    if not response.ok:
+        # FAIRsharing answers 501 when the key is missing or not valid
+        raise RuntimeError(f"FAIRsharing answered {response.status_code}, check the FAIRSHARING_GRAPHQL_KEY")
+    output = response.json()
+    if output.get('errors'):
+        raise RuntimeError(output['errors'])
+    return output['data']
+
+
+def fairsharing_match(query, records):
+    """Pick the FAIRsharing ID of the first search result whose name contains the tool name."""
+    acronym = parse_acronym(query)
+    for record in records:
+        if not record['doi']:
+            continue
+        name = record['name'].lower()
+        if query.lower() in name or (acronym and acronym['fullname'].lower() in name):
+            return record['doi'].split(".")[-1]
+
+
+def fairsharing_lookup(names, key):
+    """Search FAIRsharing for every tool name and return {tool name: FAIRsharing ID} for the matches.
+
+    The searches are sent in batches, one aliased query per name, so that a whole
+    batch costs a single HTTP request and we stay below the FAIRsharing rate limit.
+    """
+    found = {}
+    for start in range(0, len(names), FAIRSHARING_BATCH_SIZE):
+        batch = names[start:start + FAIRSHARING_BATCH_SIZE]
+        declarations = ", ".join(f"$q{i}: String" for i in range(len(batch)))
+        searches = "\n".join(
+            f'  r{i}: advancedSearchFast(q: $q{i}, where: {{operator: "_and", fields: []}}) {{ name doi }}'
+            for i in range(len(batch)))
+        query = f"query ({declarations}) {{\n{searches}\n}}"
+        variables = {f"q{i}": name for i, name in enumerate(batch)}
+        try:
+            output = fairsharing_graphql(query, variables, key)
+        except Exception as e:
+            sys.exit(f"FAIRsharing lookup failed after {start} of {len(names)} tools: {e}")
+        for i, name in enumerate(batch):
+            match = fairsharing_match(name, output[f"r{i}"])
+            if match:
+                found[name] = match
+        time.sleep(FAIRSHARING_DELAY)
+    return found
 
 
 def remove_prefix(s, prefix):
@@ -145,13 +160,19 @@ def remove_prefix(s, prefix):
 yaml_path = "_data/tool_and_resource_list.yml"
 rootdir = 'pages/'
 allowed_registries = ['biotools', 'fairsharing', 'tess']
+FAIRSHARING_GRAPHQL_URL = "https://api.fairsharing.org/graphql"
+FAIRSHARING_BATCH_SIZE = 20   # searches per HTTP request
+FAIRSHARING_DELAY = 2         # seconds between HTTP requests
+FAIRSHARING_MAX_ATTEMPTS = 5  # per HTTP request, waiting 30s, 60s, 120s and 240s in between
 my_represent_none = NullRepresenter()
 
 args = process_args()
 main_list = []
 
 if args.reg:
-    fairsharing_token = get_fairsharing_token(args.username, args.password)
+    fairsharing_key = os.environ.get('FAIRSHARING_GRAPHQL_KEY')
+    if not fairsharing_key:
+        sys.exit("The FAIRSHARING_GRAPHQL_KEY environment variable is needed for the FAIRsharing lookup.")
 with open(yaml_path, 'r') as read_obj:
     yaml=YAML(typ='safe')
     yaml.default_flow_style = False
@@ -159,9 +180,17 @@ with open(yaml_path, 'r') as read_obj:
     yaml.width = 1000
     all_tools = yaml.load(read_obj)
 
+    # FAIRsharing lookup, upfront for all tools that have no FAIRsharing ID yet
+    fairsharing_ids = {}
+    if args.reg:
+        fairsharing_ids = fairsharing_lookup(
+            [tool['name'] for tool in all_tools
+             if tool.get('url') and len(tool['name']) > 4 and not (tool.get('registry') or {}).get('fairsharing')],
+            fairsharing_key)
+
     # Looping over tools
     for i, tool in enumerate(all_tools):
-        if 'id' not in tool.keys() or tool['id'] != re.sub('[^0-9a-zA-Z]+', ' ', re.sub("[\(\[].*?[\)\]]", "", tool['id'])).strip().replace(" ", "-").lower():
+        if 'id' not in tool.keys() or tool['id'] != re.sub('[^0-9a-zA-Z]+', ' ', re.sub(r"[\(\[].*?[\)\]]", "", tool['id'])).strip().replace(" ", "-").lower():
             sys.exit(f"{tool['name']} has an no or incorrect ID. Make sure the ID is kebab-case and only contains alphanumerical characters.")
         tool_name = tool['name']
         # Only include keys if there are values:
@@ -204,11 +233,8 @@ with open(yaml_path, 'r') as read_obj:
 
                 # FAIRsharing Lookup
                 if 'fairsharing' not in registry.keys() or not registry['fairsharing']:
-                    if len(tool_name) > 4:
-                        check_fairsharing = fairsharing_available(
-                            tool_name, fairsharing_token)
-                        if check_fairsharing:
-                            registry['fairsharing'] = check_fairsharing
+                    if tool_name in fairsharing_ids:
+                        registry['fairsharing'] = fairsharing_ids[tool_name]
                 if 'fairsharing' in registry.keys() and not registry['fairsharing']:
                     del registry['fairsharing']
 
