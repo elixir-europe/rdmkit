@@ -2374,7 +2374,7 @@
   registry:
     biotools: scipion
     fairsharing: EsY1WF
-  url: https://scipion-em.github.io/docs/
+  url: https://scipion.i2pc.es/
 - description: The RRI Toolkit helps stakeholders across Europe put Responsible Research and Innovation into practice.
   id: rri-toolkit
   name: RRI Toolkit
