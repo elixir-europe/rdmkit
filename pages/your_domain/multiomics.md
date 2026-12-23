@@ -11,6 +11,9 @@ training:
   - name: Multi-omics search query in TeSS
     registry: TeSS
     url: https://tess.elixir-europe.org/search?q=multi-omics
+fairsharing:
+- name: Multi-omics collection
+  url: https://fairsharing.org/9553
 ---
 
 ## Introduction
