@@ -13,7 +13,7 @@ import yaml
 rootdir = 'pages/'
 DSWQuestion = collections.namedtuple('DSWQuestion', 'uuid, text')
 RDMKIT_PREFIX = 'https://rdmkit.elixir-europe.org'
-DSW_API_URL = 'https://researchers.dsw.elixir-europe.org/wizard-api'
+DSW_API_URL = 'https://researchers.dsw.elixir-europe.org/api'
 DSW_KM_UUID = '6932a8c8-6c67-46f9-b6d0-651883d116df'  # dsw:root:2.7.0
 # This should be the same as in _config.yml value `dsw_deep_link_prefix`
 
