@@ -4,7 +4,7 @@ title: RDMkit
 description: "Best practices and guidelines you can use for FAIR management of your research data."
 # Metadata description of the website
 
-remote_theme: ELIXIR-Belgium/elixir-toolkit-theme@7.0.0
+remote_theme: ELIXIR-Belgium/elixir-toolkit-theme@8.0.0
 
 repository: elixir-europe/rdmkit
 # GitHub repository, used by jekyll-github-metadata (avoids needing a git remote or PAGES_REPO_NWO)
@@ -33,6 +33,7 @@ theme_variables:
     resource-table-all-collapse: true
   page_metadata:
     supported_by_sort: true
+  news_feed: true
 
 exclude:
   - README.md

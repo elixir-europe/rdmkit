@@ -1,6 +1,6 @@
 ---
 title: Multi-omics
-description: data management solutions for studies that combine several omics modalities.
+description: Data management solutions for studies that combine several omics modalities.
 contributors: [Nils Hoffmann, Franziska Nicolaus, Helena Schnitzer]
 editors: [Diana Pilvar, Bert Droesbeke, Ulrike Wittig]
 page_id: multiomics
