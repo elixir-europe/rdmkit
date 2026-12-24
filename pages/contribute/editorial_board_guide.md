@@ -1,6 +1,6 @@
 ---
 title: Editorial board guide
-summary: This guide is there to help editors.
+description: This guide is there to help editors.
 ---
 
 ## All you need to know about this GitHub repository

@@ -178,6 +178,13 @@ section#search-section {
     white-space: nowrap;
 }
 
+/*-----Cookie consent banner-----*/
+
+// White text on the Decline button, the primary colour is hard to read on the dark banner
+.cookiealert .btn-outline-primary {
+    --bs-btn-color: #{$white};
+}
+
 /*-----Better tools-----*/
 .tool {
     display: inline-flex;

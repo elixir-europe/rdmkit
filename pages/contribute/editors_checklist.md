@@ -1,6 +1,6 @@
 ---
 title: Editors checklist
-summary: Checklist for editors before approving and merging a pull request (PR).
+description: Checklist for editors before approving and merging a pull request (PR).
 ---
 
 ## Before approving and merging a pull request (PR), the editors must check that
