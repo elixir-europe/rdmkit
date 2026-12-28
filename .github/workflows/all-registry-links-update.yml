@@ -34,8 +34,10 @@ jobs:
           python var/fairsharing_integration.py --username ${{ secrets.FAIRSHARING_USERNAME }} --password "${{ secrets.FAIRSHARING_PASSWORD }}"
 
       - name: Run regsitry lookup for the tools file
-        run: | 
-          python var/tools_validator.py --reg --username ${{ secrets.FAIRSHARING_USERNAME }} --password "${{ secrets.FAIRSHARING_PASSWORD }}"
+        env:
+          FAIRSHARING_GRAPHQL_KEY: ${{ secrets.FAIRSHARING_GRAPHQL_KEY }}
+        run: |
+          python var/tools_validator.py --reg
 
       - name: Update markdown pages with DSW links
         run: |

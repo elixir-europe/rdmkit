@@ -33,7 +33,7 @@ national_resources:
       Tool_assembly: []
       Your_role: [researcher, data_steward]
       Your_tasks: [storage]
-    url: https://crusoe.ouvrirlascience.fr/en/application-en/
+    url: https://www.ouvrirlascience.fr/crusoe-2/
   - name: DMP OPIDoR
     description: Online questionnaire for the development of data management plans - repository of DMPs.
     how_to_access:
