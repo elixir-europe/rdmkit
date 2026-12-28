@@ -250,3 +250,7 @@
   date: 2026-09-29
   linked_pr: 1883
   description: A new "tool assembly" page about managing metabarcoding data was added. [Discover the page here](metabarcoding_assembly).
+- name: "New page: Systems biology models"
+  date: 2026-12-XX
+  linked_pr: 1905
+  description: A new "your domain" page about Systems biology models was added. [Discover the page here](sysbio_models).
