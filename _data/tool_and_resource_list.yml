@@ -3904,6 +3904,12 @@
   registry:
     fairsharing: kbz5jh
   url: https://sourceforge.net/p/mamo-ontology/wiki/Home/
+- description: Set of controlled vocabularies used in systems biology, in particular in computational modelling, including terms for modelling frameworks, mathematical expressions, and the roles of model components.
+  id: systems-biology-ontology
+  name: Systems Biology Ontology (SBO)
+  registry:
+    fairsharing: s19src
+  url: https://co.mbine.org/author/sbo/
 - description: Template for depositing genome-scale metabolic models in git repositories.
   id: standard-gem
   name: standard-GEM

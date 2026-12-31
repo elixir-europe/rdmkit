@@ -120,7 +120,7 @@ Annotation links the components of a model (species, reactions, genes, parameter
 - Store annotations in the model file and model metadata.
 - Follow the {% tool "miriam" %} guidelines, and annotate each component with identifiers from standard resources, preferably in resolvable form, for example {% tool "identifiers-org" %} URLs (see the [identifiers](identifiers) page).
 - Choose namespaces and ontologies from the {% tool "fairsharing-systems-biology-identifiers-ontologies" %} in FAIRsharing.
-- Annotate units as well as components where the format allows it. For SBML models, {% tool "sbmlutils" %} can add MIRIAM annotations and SBO terms and check that units are consistent.
+- Annotate units as well as components where the format allows it. For SBML models, {% tool "sbmlutils" %} can add MIRIAM annotations and terms from the {% tool "systems-biology-ontology" %} and check that units are consistent.
 - For PBK models, use the {% tool "fair-pbk-inspector" %} to annotate components and units and to validate the model against the FAIR PBK standard.
 - Deposit the model in a repository that checks annotations, such as {% tool "biomodels" %} (see [Deposit, license, and publish](#deposit-license-and-publish)).
 - Re-check and update annotations with each new model version.
@@ -148,7 +148,9 @@ A thorough model description is essential for correct interpretation and reuse. 
 - Describe limitations and intended use, including the conditions and parameter ranges for which the model was developed and tested.
 - Include the elements below, within the model file itself when possible, or in the accompanying documentation:
   - Authorship – Authors and contributors (preferably including {% tool "orcid" %} or similar IDs where available)
-  - Model type and operational context – The type of model and how it is used, for example using the {% tool "mathematical-modelling-ontology" %}
+  - Model type and operational context – The type of model and how it is used.
+    The {% tool "systems-biology-ontology" %} has terms for the modelling framework (for example continuous, discrete, logical or constraint-based), and the {% tool "mathematical-modelling-ontology" %} classifies model types, which {% tool "biomodels" %} uses to annotate the modelling approach of its models.
+    MAMO is no longer maintained but remains available for use.
   - Model structure – For complex models (for example hierarchical, modular, or multi-agent models), a description of the modules, submodels, and their relationships
   - Model lineage – Whether the model is based on an existing one, with a citation and a link to its source
   - Equations – A readable listing in the documentation, not only in the model file or supplementary material. For SBML models, {% tool "sbml4humans" %} generates an interactive, human-readable report of the model's components and annotations
