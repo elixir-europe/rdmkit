@@ -149,7 +149,7 @@ A thorough model description is essential for correct interpretation and reuse. 
 - Include the elements below, within the model file itself when possible, or in the accompanying documentation:
   - Authorship – Authors and contributors (preferably including {% tool "orcid" %} or similar IDs where available)
   - Model type and operational context – The type of model and how it is used.
-    The {% tool "systems-biology-ontology" %} has terms for the modelling framework (for example continuous, discrete, logical or constraint-based), and the {% tool "mathematical-modelling-ontology" %} classifies model types, which {% tool "biomodels" %} uses to annotate the modelling approach of its models.
+    The {% tool "systems-biology-ontology" %} has terms for the modelling framework (for example continuous, discrete, logical or constraint-based), and the {% tool "mathematical-modelling-ontology" %} gives a finer classification of model types (for example ordinary differential equation, agent-based, Petri net or Boolean models), which {% tool "biomodels" %} uses to annotate the modelling approach of its models.
     MAMO is no longer maintained but remains available for use.
   - Model structure – For complex models (for example hierarchical, modular, or multi-agent models), a description of the modules, submodels, and their relationships
   - Model lineage – Whether the model is based on an existing one, with a citation and a link to its source
