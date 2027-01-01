@@ -16,7 +16,7 @@ title: Title of the page
 
 * `title`: Specify here the title of the page. This will be the H1 title (replacing the top-level title using the # in markdown )
 
-* `description`: Short sentence about the page starting with a lowercase. This sentence is visualised when pages are automatically listed using a tag.
+* `description`: Short sentence about the page. This sentence is shown under the page title and when pages are automatically listed using a tag.
 
 * `contributors`: list here all the contributors who helped in establishing the page. This will be the full name of the person. Make sure that the person's name that is listed can be found in the CONTRIBUTORS.yaml file in the _data directory if you want to link the GitHub ID and other contact information.
 

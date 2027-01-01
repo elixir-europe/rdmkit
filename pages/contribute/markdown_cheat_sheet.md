@@ -1,6 +1,6 @@
 ---
 title: Markdown cheat sheet
-summary: This cheat sheet shows what is possible in Markdown pages.
+description: This cheat sheet shows what is possible in Markdown pages.
 contributors: [Bert Droesbeke]
 search_exclude: true
 ---
