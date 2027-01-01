@@ -229,7 +229,7 @@
 - name: "Automatic creation and linking of FAIRsharing collections"
   date: 2025-12-17
   linked_pr: 1736
-  description: RDMkit will from now on automatically create FAIRsharing collections based on the standards and databases listed in domain pages. You can discover the links in the More information section at the bottom of domain pages.
+  description: RDMkit will, from now on, automatically create FAIRsharing collections based on the standards and databases listed on the domain pages. You can discover the links in the More information section at the bottom of domain pages.
 - name: "New page: Data interlinking"
   date: 2026-01-16
   linked_pr: 1765
@@ -258,3 +258,7 @@
   date: 2026-12-21
   linked_pr: 1901
   description: A new "your domain" page on managing studies that combine several omics modalities was added. [Discover the page here](multiomics).
+- name: "New page: Systems biology models"
+  date: 2027-01-01
+  linked_pr: 1905
+  description: A new "your domain" page about systems biology models was added. [Discover the page here](systems_biology_models).
