@@ -213,6 +213,11 @@ with open(yaml_path, 'r') as read_obj:
             sys.exit()
         if 'registry' in tool and tool['registry']:
             for registry, identifier in tool['registry'].items():
+                if registry == 'fairsharing' and identifier and not re.fullmatch(r'[a-zA-Z0-9]+', str(identifier)):
+                    sys.exit(
+                        f'{tool_name}: use only the code after FAIRsharing. in the DOI, '
+                        'not the full DOI or URL.'
+                    )
                 if registry not in allowed_registries:
                     print(
                         f'ERROR: The table contains the registry "{registry}" in row which is not allowed.\n' + f"Allowed registries are {', '.join(allowed_registries)}.\n")
